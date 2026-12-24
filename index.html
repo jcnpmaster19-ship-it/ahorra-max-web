@@ -1,267 +1,411 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ahorra Max: descubre productos y oportunidades de ahorro.">
-  <title>Ahorra Max | Ahorra más, paga menos</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ahorra Max: productos seleccionados y oportunidades de ahorro.">
+<title>Ahorra Max | Ahorra más, paga menos</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+:root {
+  --verde: #076a57;
+  --oscuro: #063e35;
+  --menta: #e8f7f0;
+  --dorado: #edc36e;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f8f7;
-      color: #173b33;
-    }
+* { box-sizing: border-box; }
 
-    header {
-      background: #08796b;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
-    }
+html { scroll-behavior: smooth; }
 
-    header h1 {
-      font-size: 38px;
-      margin: 0;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #142b28;
+  background: #f8faf8;
+}
 
-    main {
-      max-width: 1100px;
-      margin: auto;
-      padding: 25px;
-    }
+header {
+  background: var(--verde);
+  color: white;
+}
 
-    .intro {
-      background: #e5f5ee;
-      padding: 30px;
-      border-radius: 18px;
-      text-align: center;
-      margin-bottom: 30px;
-    }
+nav {
+  max-width: 1120px;
+  margin: auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
 
-    .stores {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
 
-    .card {
-      background: white;
-      border-radius: 15px;
-      padding: 25px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-      text-align: center;
-    }
+.menu {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
 
-    .button {
-      display: inline-block;
-      background: #08796b;
-      color: white;
-      padding: 12px 20px;
-      border-radius: 9px;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: 10px;
-    }
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
 
-    .button:hover {
-      background: #055c50;
-    }
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 20px;
+}
 
-    .offer {
-      border: 2px solid #b4e2d3;
-      max-width: 650px;
-      text-align: left;
-    }
+.hero {
+  background: linear-gradient(120deg, #f6fff9, #cdeee0);
+  border-radius: 25px;
+  padding: 55px 7%;
+  margin-bottom: 40px;
+}
 
-    .badge {
-      display: inline-block;
-      background: #e5f5ee;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-weight: bold;
-    }
+.hero h1 {
+  font-size: clamp(38px, 5vw, 65px);
+  color: var(--oscuro);
+  margin: 0;
+}
 
-    .notice {
-      background: #fff3cd;
-      padding: 20px;
-      border-radius: 12px;
-      margin-top: 30px;
-    }
+.hero p {
+  font-size: 19px;
+  line-height: 1.6;
+}
 
-    footer {
-      background: #173b33;
-      color: white;
-      text-align: center;
-      padding: 25px;
-      margin-top: 40px;
-    }
-  </style>
+.search {
+  display: flex;
+  gap: 10px;
+  max-width: 650px;
+  margin-top: 25px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #a4cfc0;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--verde);
+  color: white;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 11px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--oscuro);
+}
+
+section {
+  margin-top: 40px;
+}
+
+h2 {
+  font-size: 28px;
+}
+
+.producto {
+  background: white;
+  border: 1px solid #dbe8e1;
+  border-radius: 20px;
+  padding: 25px;
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 25px;
+  max-width: 850px;
+  box-shadow: 0 7px 20px rgba(0,0,0,0.05);
+}
+
+.imagen {
+  background: #d9f3e8;
+  border-radius: 15px;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 75px;
+}
+
+.etiqueta {
+  background: #fff0c9;
+  padding: 7px 13px;
+  border-radius: 25px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.corazon {
+  background: white;
+  border: 1px solid #bfd7cd;
+  border-radius: 50%;
+  padding: 8px 12px;
+  font-size: 23px;
+  cursor: pointer;
+  float: right;
+}
+
+.corazon[aria-pressed="true"] {
+  color: #b72e5a;
+  background: #fff0f4;
+}
+
+.tiendas {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.tienda {
+  background: white;
+  border: 1px solid #b4d7c7;
+  padding: 20px 10px;
+  border-radius: 13px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--oscuro);
+  font-weight: bold;
+}
+
+.tienda:hover {
+  background: var(--menta);
+}
+
+.icono {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.aviso {
+  background: #fff7e3;
+  padding: 20px;
+  border-radius: 13px;
+  margin-top: 40px;
+  line-height: 1.6;
+}
+
+footer {
+  background: var(--oscuro);
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+@media (max-width: 650px) {
+  .hero { padding: 35px 22px; }
+  .search { flex-direction: column; }
+  .producto { grid-template-columns: 1fr; }
+  .tiendas { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>💚 Ahorra Max</h1>
-    <p>Ahorra más, paga menos</p>
-  </header>
+<header>
+  <nav>
+    <div class="logo">🏷️ Ahorra Max</div>
 
-  <main>
+    <div class="menu">
+      <a href="#inicio">⌂ Inicio</a>
+      <a href="#destacados">☆ Destacados</a>
+      <a href="#tiendas">▤ Tiendas</a>
+      <a href="#favoritos">♡ Favoritos</a>
+    </div>
+  </nav>
+</header>
 
-    <section class="intro">
-      <h2>¡Bienvenido a Ahorra Max!</h2>
-      <p>
-        Descubre productos y oportunidades de ahorro
-        en tus tiendas favoritas.
-      </p>
-      <p><strong>Proyecto actualmente en desarrollo.</strong></p>
-    </section>
+<main>
 
-    <h2>🛍️ Explora nuestras tiendas</h2>
+<div class="hero" id="inicio">
+  <h1>Ahorra más,<br>paga menos</h1>
 
-    <div class="stores">
+  <p>
+    Encuentra productos seleccionados y consulta
+    las promociones directamente en la tienda.
+  </p>
 
-      <div class="card">
-        <h3>📦 Amazon</h3>
-        <p>Hogar, tecnología y productos cotidianos.</p>
-        <a class="button" href="https://www.amazon.com/"
-           target="_blank" rel="noopener noreferrer">
-          Abrir Amazon
-        </a>
-      </div>
+  <form class="search" id="formBuscar">
+    <input
+      type="search"
+      id="busqueda"
+      placeholder="Buscar productos"
+      aria-label="Buscar productos"
+    >
+    <button class="btn" type="submit">🔍 Buscar</button>
+  </form>
 
-      <div class="card">
-        <h3>🛒 Walmart</h3>
-        <p>Productos para la familia y el hogar.</p>
-        <a class="button" href="https://www.walmart.com/"
-           target="_blank" rel="noopener noreferrer">
-          Abrir Walmart
-        </a>
-      </div>
+  <p id="resultadoBusqueda" aria-live="polite"></p>
+</div>
 
-      <div class="card">
-        <h3>🎯 Target</h3>
-        <p>Moda, decoración y accesorios.</p>
-        <a class="button" href="https://www.target.com/"
-           target="_blank" rel="noopener noreferrer">
-          Abrir Target
-        </a>
-      </div>
+<section id="destacados">
+  <h2>✨ Productos destacados</h2>
 
-      <div class="card">
-        <h3>💊 Walgreens</h3>
-        <p>Belleza y cuidado personal.</p>
-        <a class="button" href="https://www.walgreens.com/"
-           target="_blank" rel="noopener noreferrer">
-          Abrir Walgreens
-        </a>
-      </div>
+  <div class="producto" id="productoVonair">
 
-      <div class="card">
-        <h3>❤️ CVS</h3>
-        <p>Salud, belleza y artículos esenciales.</p>
-        <a class="button" href="https://www.cvs.com/shop"
-           target="_blank" rel="noopener noreferrer">
-          Abrir CVS
-        </a>
-      </div>
-
+    <div class="imagen" aria-label="Imagen ilustrativa">
+      👞
     </div>
 
-    <section>
-      <h2>💚 Productos destacados de Amazon</h2>
+    <div>
+      <span class="etiqueta">Amazon</span>
+
+      <button
+        class="corazon"
+        id="guardarFavorito"
+        type="button"
+        aria-label="Guardar en favoritos"
+        aria-pressed="false"
+      >♡</button>
+
+      <h3>Pantuflas Vonair para niños</h3>
 
       <p>
-        Consulta los precios y las promociones actuales
-        directamente en Amazon.
+        Pantuflas tipo mocasín con forro suave.
+        Consulta las tallas y el precio actual en Amazon.
       </p>
 
-      <div class="card offer">
-
-        <h3>👟 Vonair | Pantuflas tipo mocasín para niños</h3>
-
-        <p>
-          Pantuflas con forro suave y suela de goma.
-          Disponibles en diferentes tallas.
-        </p>
-
-        <p class="badge">
-          Oferta observada anteriormente: 17% de descuento
-        </p>
-
-        <p>
-          Precio observado: <strong>US$18.99</strong><br>
-          Precio recomendado observado: <del>US$22.99</del><br>
-          Ahorro observado: US$4.00
-        </p>
-
-        <p>
-          <small>
-            Información basada en una captura del 22 de diciembre
-            de 2026. El precio y el descuento pueden haber cambiado.
-            Esta página no actualiza los precios automáticamente.
-          </small>
-        </p>
-
-        <a class="button"
-           href="https://www.amazon.com/-/es/gp/product/B0BCJTC24Z?smid=ADUJYSUW5GLUE&amp;th=1&amp;psc=1&amp;linkCode=ll2&amp;tag=ahorramax08-20&amp;linkId=2caca99e538c34c78d447a5587a696a5&amp;language=es_US&amp;gaOptInStatus=true&amp;ref_=as_li_ss_tl"
-           target="_blank"
-           rel="sponsored noopener noreferrer">
-          🛒 Ver producto en Amazon
-        </a>
-
-        <p>
-          <small>
-            Como Afiliado de Amazon, gano con las compras
-            que cumplen los requisitos aplicables.
-          </small>
-        </p>
-
-      </div>
-    </section>
-
-    <section>
-      <h2>💰 Consejos para ahorrar</h2>
-      <ul>
-        <li>Compara precios antes de comprar.</li>
-        <li>Revisa las fechas de vencimiento.</li>
-        <li>Verifica las condiciones de cada promoción.</li>
-        <li>Consulta los precios directamente en las tiendas.</li>
-      </ul>
-    </section>
-
-    <div class="notice">
-      <strong>⚠️ Aviso importante</strong>
+      <a
+        class="btn"
+        href="https://www.amazon.com/-/es/gp/product/B0BCJTC24Z?smid=ADUJYSUW5GLUE&amp;th=1&amp;psc=1&amp;linkCode=ll2&amp;tag=ahorramax08-20&amp;linkId=2caca99e538c34c78d447a5587a696a5&amp;language=es_US&amp;gaOptInStatus=true&amp;ref_=as_li_ss_tl"
+        target="_blank"
+        rel="sponsored noopener noreferrer"
+      >
+        ↗ Ver en Amazon
+      </a>
 
       <p>
-        Ahorra Max está en desarrollo.
-        Todavía no ofrecemos actualizaciones automáticas
-        de descuentos ni cupones verificados.
-      </p>
-
-      <p>
-        Como Afiliado de Amazon, gano con las compras
-        que cumplen los requisitos aplicables.
-      </p>
-
-      <p>
-        Ahorra Max es un proyecto independiente
-        y no representa oficialmente a las tiendas mencionadas.
+        <small>
+          Como Afiliado de Amazon, gano con las compras
+          que cumplen los requisitos aplicables.
+        </small>
       </p>
     </div>
 
-  </main>
+  </div>
+</section>
 
-  <footer>
-    <h3>💚 Ahorra Max</h3>
-    <p>Ahorra más, paga menos</p>
-    <p>© 2026 Ahorra Max</p>
-  </footer>
+<section id="favoritos">
+  <h2>♡ Mis favoritos</h2>
+  <p id="estadoFavoritos">Aún no has guardado productos.</p>
+</section>
+
+<section id="tiendas">
+  <h2>🏬 Explora las tiendas</h2>
+
+  <div class="tiendas">
+
+    <a class="tienda" href="https://www.amazon.com/"
+       target="_blank" rel="noopener noreferrer">
+      <span class="icono">📦</span>Amazon
+    </a>
+
+    <a class="tienda" href="https://www.walmart.com/"
+       target="_blank" rel="noopener noreferrer">
+      <span class="icono">🛒</span>Walmart
+    </a>
+
+    <a class="tienda" href="https://www.target.com/"
+       target="_blank" rel="noopener noreferrer">
+      <span class="icono">🎯</span>Target
+    </a>
+
+    <a class="tienda" href="https://www.walgreens.com/"
+       target="_blank" rel="noopener noreferrer">
+      <span class="icono">💊</span>Walgreens
+    </a>
+
+    <a class="tienda" href="https://www.cvs.com/shop"
+       target="_blank" rel="noopener noreferrer">
+      <span class="icono">✚</span>CVS
+    </a>
+
+  </div>
+</section>
+
+<div class="aviso">
+  <strong>⚠️ Información importante</strong>
+
+  <p>
+    Ahorra Max es un proyecto independiente en desarrollo.
+    Los precios y cupones todavía no se actualizan automáticamente.
+    Consulta las promociones vigentes directamente en cada tienda.
+  </p>
+
+  <p>
+    Como Afiliado de Amazon, gano con las compras
+    que cumplen los requisitos aplicables.
+  </p>
+</div>
+
+</main>
+
+<footer>
+  <h3>🏷️ Ahorra Max</h3>
+  <p>Ahorra más, paga menos</p>
+  <p>© 2026 Ahorra Max</p>
+</footer>
+
+<script>
+const favorito = document.getElementById("guardarFavorito");
+const estado = document.getElementById("estadoFavoritos");
+let guardado = false;
+
+favorito.addEventListener("click", function () {
+  guardado = !guardado;
+
+  favorito.textContent = guardado ? "♥" : "♡";
+  favorito.setAttribute("aria-pressed", String(guardado));
+
+  estado.textContent = guardado
+    ? "♥ Pantuflas Vonair guardadas en esta sesión."
+    : "Aún no has guardado productos.";
+});
+
+document.getElementById("formBuscar").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const texto = document.getElementById("busqueda").value
+    .trim()
+    .toLowerCase();
+
+  const resultado = document.getElementById("resultadoBusqueda");
+  const producto = document.getElementById("productoVonair");
+
+  if (!texto) {
+    resultado.textContent = "Escribe el nombre de un producto.";
+    producto.hidden = false;
+    return;
+  }
+
+  const encontrado = ["vonair", "pantuflas", "mocasín", "mocasin", "niños"]
+    .some(palabra => texto.includes(palabra));
+
+  producto.hidden = !encontrado;
+
+  resultado.textContent = encontrado
+    ? "Encontramos 1 producto destacado."
+    : "No encontramos productos con ese nombre por ahora.";
+});
+</script>
 
 </body>
 </html>
